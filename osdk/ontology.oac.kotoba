@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1511
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.leathertanningplantoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1511")
+  (:iri-base "https://itonami.cloud/ns/leather-tanning-plant-operations#")
+
+  (class :leather-tanning-plant-operations/HideLot
+    (:extends [:kotoba/Resource])
+    (:implements [:leather-tanning-plant-operations/DomainGovernedArtifact])
+    (:primary-key :leather-tanning-plant-operations/entityId)
+    (:required [:leather-tanning-plant-operations/entityId :leather-tanning-plant-operations/lotIdentifier :leather-tanning-plant-operations/originRegion :leather-tanning-plant-operations/hideCount :leather-tanning-plant-operations/intakeTimestamp :leather-tanning-plant-operations/gradeClassification :leather-tanning-plant-operations/isChromeTanned])
+    (:invariant "A HideLot must have a non-null intakeTimestamp and hideCount > 0 before any TanningProcess references it.")
+    (:meaning "Enforces that every hide lot is registered with origin region and intake timestamp before any tanning process can be initiated."))
+
+  (class :leather-tanning-plant-operations/TanningProcess
+    (:extends [:kotoba/Resource])
+    (:implements [:leather-tanning-plant-operations/DomainGovernedArtifact])
+    (:primary-key :leather-tanning-plant-operations/entityId)
+    (:required [:leather-tanning-plant-operations/entityId :leather-tanning-plant-operations/processIdentifier :leather-tanning-plant-operations/processType :leather-tanning-plant-operations/drumDurationMinutes :leather-tanning-plant-operations/chemicalConcentration :leather-tanning-plant-operations/startedAt :leather-tanning-plant-operations/completedAt])
+    (:invariant "A PlantEquipment cannot be scheduled for maintenance if its lastMaintenanceDate is within 24 hours of the proposed schedule date.")
+    (:meaning "Coordinates maintenance scheduling proposals for plant equipment based on cumulative operating hours and last maintenance date."))
+
+  (class :leather-tanning-plant-operations/PlantEquipment
+    (:extends [:kotoba/Resource])
+    (:implements [:leather-tanning-plant-operations/DomainGovernedArtifact])
+    (:primary-key :leather-tanning-plant-operations/entityId)
+    (:required [:leather-tanning-plant-operations/entityId :leather-tanning-plant-operations/equipmentIdentifier :leather-tanning-plant-operations/equipmentCategory :leather-tanning-plant-operations/installationDate :leather-tanning-plant-operations/operatingHours :leather-tanning-plant-operations/isOperational :leather-tanning-plant-operations/lastMaintenanceDate])
+    (:invariant "Every SafetyConcern with severityLevel >= 4 must have isEscalated set to true within 1 hour of flaggedAt.")
+    (:meaning "Ensures all safety concerns are automatically escalated to the plant operator and never silently dismissed."))
+
+  (class :leather-tanning-plant-operations/SafetyConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:leather-tanning-plant-operations/DomainGovernedArtifact])
+    (:primary-key :leather-tanning-plant-operations/entityId)
+    (:required [:leather-tanning-plant-operations/entityId :leather-tanning-plant-operations/concernIdentifier :leather-tanning-plant-operations/concernType :leather-tanning-plant-operations/severityLevel :leather-tanning-plant-operations/flaggedAt :leather-tanning-plant-operations/isEscalated :leather-tanning-plant-operations/resolutionNotes])
+    (:invariant "A LeatherShipment cannot be dispatched unless its source ProductionBatch has isQualityApproved equal to true.")
+    (:meaning "Validates that every outbound leather shipment is traceably linked to at least one quality-approved production batch."))
+
+  (class :leather-tanning-plant-operations/LeatherShipment
+    (:extends [:kotoba/Resource])
+    (:implements [:leather-tanning-plant-operations/DomainGovernedArtifact])
+    (:primary-key :leather-tanning-plant-operations/entityId)
+    (:required [:leather-tanning-plant-operations/entityId :leather-tanning-plant-operations/shipmentIdentifier :leather-tanning-plant-operations/destinationRegion :leather-tanning-plant-operations/totalWeightKg :leather-tanning-plant-operations/dispatchedAt :leather-tanning-plant-operations/isDelivered :leather-tanning-plant-operations/carrierName])
+    (:invariant "Once a TanningProcess is marked completedAt, its chemicalConcentration and drumDurationMinutes fields become immutable.")
+    (:meaning "Maintains an append-only audit trail of all tanning process records including drum parameters and chemical concentrations."))
+
+  (class :leather-tanning-plant-operations/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:leather-tanning-plant-operations/DomainGovernedArtifact])
+    (:primary-key :leather-tanning-plant-operations/entityId)
+    (:required [:leather-tanning-plant-operations/entityId :leather-tanning-plant-operations/batchIdentifier :leather-tanning-plant-operations/outputQualityScore :leather-tanning-plant-operations/yieldPercentage :leather-tanning-plant-operations/batchStartedAt :leather-tanning-plant-operations/batchCompletedAt :leather-tanning-plant-operations/isQualityApproved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A production batch record linking hide lots, tanning processes, and output quality data for a single production run."))
+
+  (relation :leather-tanning-plant-operations/hideLotContainsProcess
+    (:from :leather-tanning-plant-operations/HideLot)
+    (:to :leather-tanning-plant-operations/TanningProcess)
+    (:foreign-key :leather-tanning-plant-operations/entityId))
+
+  (relation :leather-tanning-plant-operations/tanningProcessUsesEquipment
+    (:from :leather-tanning-plant-operations/TanningProcess)
+    (:to :leather-tanning-plant-operations/PlantEquipment)
+    (:foreign-key :leather-tanning-plant-operations/entityId))
+
+  (relation :leather-tanning-plant-operations/productionBatchCoversHideLot
+    (:from :leather-tanning-plant-operations/ProductionBatch)
+    (:to :leather-tanning-plant-operations/HideLot)
+    (:foreign-key :leather-tanning-plant-operations/entityId))
+
+  (relation :leather-tanning-plant-operations/safetyConcernRelatesToEquipment
+    (:from :leather-tanning-plant-operations/SafetyConcern)
+    (:to :leather-tanning-plant-operations/PlantEquipment)
+    (:foreign-key :leather-tanning-plant-operations/entityId))
+
+  (relation :leather-tanning-plant-operations/productionBatchYieldsShipment
+    (:from :leather-tanning-plant-operations/ProductionBatch)
+    (:to :leather-tanning-plant-operations/LeatherShipment)
+    (:foreign-key :leather-tanning-plant-operations/entityId))
+
+  (action :leather-tanning-plant-operations/log-production-batch
+    (:target :leather-tanning-plant-operations/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a production batch record with hide-lot references, tanning process data, and output quality metrics."))
+
+  (action :leather-tanning-plant-operations/schedule-maintenance
+    (:target :leather-tanning-plant-operations/PlantEquipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a maintenance schedule for tanning-drum or finishing-line equipment based on operating hours and last maintenance date."))
+
+  (action :leather-tanning-plant-operations/flag-safety-concern
+    (:target :leather-tanning-plant-operations/SafetyConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new safety concern record for chromium VI, effluent hazard, or worker-safety issues and escalate to the plant operator."))
+
+  (action :leather-tanning-plant-operations/coordinate-shipment
+    (:target :leather-tanning-plant-operations/LeatherShipment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an outbound leather shipment record linking it to a production batch with destination and carrier details."))
+
+  (action :leather-tanning-plant-operations/approve-batch-quality
+    (:target :leather-tanning-plant-operations/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a production batch as quality-approved after reviewing output quality score and yield percentage."))
+
+)
