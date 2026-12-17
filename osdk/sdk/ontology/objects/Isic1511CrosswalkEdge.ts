@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1511ConceptNode } from './Isic1511ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LeatherShipment {
+export namespace Isic1511CrosswalkEdge {
   export type PropertyKeys =
-    | 'carrierName'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'destinationRegion'
-    | 'dispatchedAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDelivered'
-    | 'shipmentIdentifier'
-    | 'totalWeightKg'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1511ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CarrierName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly carrierName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,27 +58,15 @@ export namespace LeatherShipment {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationRegion'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly destinationRegion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchedAt'
-     */
-    readonly dispatchedAt: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -87,21 +82,33 @@ export namespace LeatherShipment {
     /**
      *   property status: active
      *
-     *   display name: 'IsDelivered'
+     *   display name: 'MappingRelation'
      */
-    readonly isDelivered: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShipmentIdentifier'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shipmentIdentifier: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalWeightKg'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalWeightKg: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace LeatherShipment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LeatherShipment, LeatherShipment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1511CrosswalkEdge, Isic1511CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LeatherShipment.Props = keyof LeatherShipment.Props,
-  > = $Osdk.Instance<LeatherShipment, OPTIONS, K>;
+    K extends keyof Isic1511CrosswalkEdge.Props = keyof Isic1511CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1511CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LeatherShipment.Props = keyof LeatherShipment.Props,
+    K extends keyof Isic1511CrosswalkEdge.Props = keyof Isic1511CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LeatherShipment extends $ObjectTypeDefinition {
+export interface Isic1511CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LeatherShipment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic1511CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LeatherShipment.ObjectSet;
-    props: LeatherShipment.Props;
-    linksType: LeatherShipment.Links;
-    strictProps: LeatherShipment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'LeatherShipment';
-    description: 'An outbound shipment of finished leather products coordinated from the tannery plant.';
-    displayName: 'Leather Shipment';
+    objectSet: Isic1511CrosswalkEdge.ObjectSet;
+    props: Isic1511CrosswalkEdge.Props;
+    linksType: Isic1511CrosswalkEdge.Links;
+    strictProps: Isic1511CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1511CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1511 concepts to external registries.';
+    displayName: 'ISIC-1511 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface LeatherShipment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic1511ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CarrierName'
+       *   display name: 'CanonicalTargetId'
        */
-      carrierName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,27 +193,15 @@ export interface LeatherShipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationRegion'
+       *   display name: 'CrosswalkEdgeId'
        */
-      destinationRegion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchedAt'
-       */
-      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +217,33 @@ export interface LeatherShipment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDelivered'
+       *   display name: 'MappingRelation'
        */
-      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShipmentIdentifier'
+       *   display name: 'OntologyVerificationState'
        */
-      shipmentIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalWeightKg'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface LeatherShipment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.LeatherShipment';
+    rid: 'ri.Isic1511CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LeatherShipment = {
+export const Isic1511CrosswalkEdge = {
   type: 'object',
-  apiName: 'LeatherShipment',
+  apiName: 'Isic1511CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LeatherShipment',
+    rid: 'ri.Isic1511CrosswalkEdge',
   },
-} satisfies LeatherShipment & { internalDoNotUseMetadata: { rid: string } } as LeatherShipment;
+} satisfies Isic1511CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1511CrosswalkEdge;

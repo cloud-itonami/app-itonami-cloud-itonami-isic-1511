@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-1511" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-151-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.leathertanningplantoperations" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic1511" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic1511" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Leather Tanning Plant Operations Ontology" as const;
-export const ONTOLOGY_SUMMARY = "An ontology for autonomous leather-tanning plant operations coordination covering hide-lot production batches, tanning-drum and finishing-line equipment maintenance, safety-concern flagging, and outbo" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/leather-tanning-plant-operations-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-1511 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-1511: cloud-itonami-isic-1511: Tanning and dressing of leather" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic1511ToRepositoryAnchor",
+    "fromObject": "Isic1511SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic1511ToCanonicalParent",
+    "fromObject": "Isic1511SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 10 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-1511-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "HideLot": "entityId",
-  "TanningProcess": "entityId",
-  "PlantEquipment": "entityId",
-  "SafetyConcern": "entityId",
-  "LeatherShipment": "entityId",
-  "ProductionBatch": "entityId"
+  "Isic1511SchemeEntry": "schemeEntryId",
+  "Isic1511ConceptNode": "conceptNodeId",
+  "Isic1511CrosswalkEdge": "crosswalkEdgeId",
+  "Isic1511Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "log-production-batch": {
-    "objectType": "ProductionBatch",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic1511SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-maintenance": {
-    "objectType": "PlantEquipment",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic1511ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-safety-concern": {
-    "objectType": "SafetyConcern",
-    "primaryKey": "entityId"
-  },
-  "coordinate-shipment": {
-    "objectType": "LeatherShipment",
-    "primaryKey": "entityId"
-  },
-  "approve-batch-quality": {
-    "objectType": "ProductionBatch",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic1511CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
