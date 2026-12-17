@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TanningProcess } from './TanningProcess.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1511SchemeEntry } from './Isic1511SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HideLot {
+export namespace Isic1511Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'gradeClassification'
-    | 'hideCount'
-    | 'intakeTimestamp'
-    | 'isChromeTanned'
-    | 'lotIdentifier'
-    | 'originRegion'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly batchRecord: $SingleLinkAccessor<ProductionBatch>;
-    readonly tanningProcesses: TanningProcess.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1511SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,12 +58,6 @@ export namespace HideLot {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -71,39 +70,39 @@ export namespace HideLot {
     /**
      *   property status: active
      *
-     *   display name: 'GradeClassification'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly gradeClassification: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HideCount'
+     *   display name: 'ReceiptId'
      */
-    readonly hideCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly intakeTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsChromeTanned'
+     *   display name: 'RootCid'
      */
-    readonly isChromeTanned: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotIdentifier'
+     *   display name: 'SchemeEntryId'
      */
-    readonly lotIdentifier: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OriginRegion'
+     *   display name: 'StorageBackend'
      */
-    readonly originRegion: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace HideLot {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HideLot, HideLot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1511Receipt, Isic1511Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HideLot.Props = keyof HideLot.Props,
-  > = $Osdk.Instance<HideLot, OPTIONS, K>;
+    K extends keyof Isic1511Receipt.Props = keyof Isic1511Receipt.Props,
+  > = $Osdk.Instance<Isic1511Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HideLot.Props = keyof HideLot.Props,
+    K extends keyof Isic1511Receipt.Props = keyof Isic1511Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HideLot extends $ObjectTypeDefinition {
+export interface Isic1511Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HideLot';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic1511Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HideLot.ObjectSet;
-    props: HideLot.Props;
-    linksType: HideLot.Links;
-    strictProps: HideLot.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'HideLot';
-    description: 'A batch of raw hides received at the tannery plant, tracked from intake through tanning and grading.';
-    displayName: 'Hide Lot';
+    objectSet: Isic1511Receipt.ObjectSet;
+    props: Isic1511Receipt.Props;
+    linksType: Isic1511Receipt.Links;
+    strictProps: Isic1511Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1511Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1511.';
+    displayName: 'ISIC-1511 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface HideLot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      batchRecord: $ObjectMetadata.Link<ProductionBatch, false>;
-      tanningProcesses: $ObjectMetadata.Link<TanningProcess, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1511SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,12 +193,6 @@ export interface HideLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -201,39 +205,39 @@ export interface HideLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GradeClassification'
+       *   display name: 'OntologyVerificationState'
        */
-      gradeClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HideCount'
+       *   display name: 'ReceiptId'
        */
-      hideCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsChromeTanned'
+       *   display name: 'RootCid'
        */
-      isChromeTanned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotIdentifier'
+       *   display name: 'SchemeEntryId'
        */
-      lotIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OriginRegion'
+       *   display name: 'StorageBackend'
        */
-      originRegion: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface HideLot extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.HideLot';
+    rid: 'ri.Isic1511Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HideLot = {
+export const Isic1511Receipt = {
   type: 'object',
-  apiName: 'HideLot',
+  apiName: 'Isic1511Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HideLot',
+    rid: 'ri.Isic1511Receipt',
   },
-} satisfies HideLot & { internalDoNotUseMetadata: { rid: string } } as HideLot;
+} satisfies Isic1511Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1511Receipt;
